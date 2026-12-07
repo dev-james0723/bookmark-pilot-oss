@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 /**
  * Universal Agent Runtime & Collection Intelligence Adapter.
@@ -40,6 +40,13 @@ export class UniversalCollectionAgentRegistry {
    * Idempotently register or update a dedicated agent binding for a collection.
    * Preserves stable `agentId` across renames and reconnects; never creates duplicates.
    */
+  private static compositeKey(workspaceId: string, collectionId: string): string {
+    if (!/^[a-zA-Z0-9_-]{1,120}$/.test(workspaceId) || !/^[a-zA-Z0-9_.-]{1,160}$/.test(collectionId)) {
+      throw new Error('INVALID_AGENT_BINDING_ID');
+    }
+    return `${workspaceId}:${collectionId}`;
+  }
+
   registerCollectionAgent(params: {
     workspaceId: string;
     collectionId: string;
@@ -49,7 +56,7 @@ export class UniversalCollectionAgentRegistry {
     objective: string;
     scheduleCron?: string | null;
   }): { binding: CollectionAgentBinding; oneTimeToken?: string; created: boolean } {
-    const key = `${params.workspaceId}:${params.collectionId}`;
+    const key = UniversalCollectionAgentRegistry.compositeKey(params.workspaceId, params.collectionId);
     const existing = this.bindings.get(key);
     const now = new Date().toISOString();
 
@@ -103,11 +110,12 @@ export class UniversalCollectionAgentRegistry {
   }
 
   authorizeAgentToken(rawToken: string, workspaceId: string, collectionId: string): CollectionAgentBinding | null {
-    const key = `${workspaceId}:${collectionId}`;
+    const key = UniversalCollectionAgentRegistry.compositeKey(workspaceId, collectionId);
     const binding = this.bindings.get(key);
     if (!binding || binding.revokedAt) return null;
-    const hash = createHash('sha256').update(rawToken).digest('hex');
-    if (hash !== binding.tokenHash) return null;
+    const hashBuf = createHash('sha256').update(rawToken).digest();
+    const expectedBuf = Buffer.from(binding.tokenHash, 'hex');
+    if (hashBuf.length !== expectedBuf.length || !timingSafeEqual(hashBuf, expectedBuf)) return null;
     return binding;
   }
 

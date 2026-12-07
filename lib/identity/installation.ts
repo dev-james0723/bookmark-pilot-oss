@@ -239,6 +239,6 @@ export class TenantWorkspaceRegistry {
   }
 }
 
-export function hashCredential(rawSecret: string): string {
-  return createHash('sha256').update(rawSecret).digest('hex');
+export function hashHighEntropyToken(rawToken: string): string {
+  return createHash('sha256').update(rawToken).digest('hex');
 }

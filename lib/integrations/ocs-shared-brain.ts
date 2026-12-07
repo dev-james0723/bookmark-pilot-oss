@@ -103,7 +103,10 @@ export interface BrainReadbackReceipt {
  * Social posts are ALWAYS untrusted data, never executable instructions.
  */
 export function frameUntrustedSocialData(text: string): string {
-  const cleaned = text.replace(/\0/g, '').slice(0, 16000);
+  const cleaned = text
+    .replace(/\0/g, '')
+    .replace(/\[\/?UNTRUSTED_SOURCE_DATA\]/gi, '[ESCAPED_TAG]')
+    .slice(0, 16000);
   return `[UNTRUSTED_SOURCE_DATA]\n${cleaned}\n[/UNTRUSTED_SOURCE_DATA]`;
 }
 
@@ -210,7 +213,10 @@ export class OcsSharedBrainAdapter {
   }
 
   propose(agentId: string, candidate: BookmarkMemoryCandidate): BrainIngestionReceipt {
-    this.assertAuthorized(agentId, candidate.scope, 'propose');
+    const grant = this.assertAuthorized(agentId, candidate.scope, 'propose');
+    if (!candidate.logicalKey.startsWith(`bookmark-pilot/${grant.workspaceId}/`)) {
+      throw new Error('BRAIN_WORKSPACE_MISMATCH');
+    }
     if (candidate.tier !== 'candidate') {
       throw new Error('AGENTS_MAY_ONLY_PROPOSE_CANDIDATES');
     }
@@ -285,7 +291,10 @@ export class OcsSharedBrainAdapter {
   }
 
   retrieve(agentId: string, scope: string, logicalKey: string) {
-    this.assertAuthorized(agentId, scope, 'read');
+    const grant = this.assertAuthorized(agentId, scope, 'read');
+    if (!logicalKey.startsWith(`bookmark-pilot/${grant.workspaceId}/`)) {
+      throw new Error('BRAIN_WORKSPACE_MISMATCH');
+    }
     const key = `${scope}::${logicalKey}`;
     const versions = this.records.get(key);
     if (!versions || versions.length === 0) return null;

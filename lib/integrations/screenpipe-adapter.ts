@@ -15,6 +15,7 @@ export interface ScreenpipeAdapterConfig {
   apiBaseUrl: string;
   keepRawMediaLocalOnly: true;
   retentionDays: number;
+  allowTimestampCorrelation: boolean;
   excludedApps: string[];
   excludedDomains: string[];
 }
@@ -25,9 +26,22 @@ export function defaultScreenpipeConfig(): ScreenpipeAdapterConfig {
     apiBaseUrl: 'http://127.0.0.1:3030',
     keepRawMediaLocalOnly: true,
     retentionDays: 14,
+    allowTimestampCorrelation: false,
     excludedApps: ['1Password', 'Keychain Access', 'Bitwarden', 'Signal'],
-    excludedDomains: ['mail.google.com', 'bank', 'accounts.google.com'],
+    excludedDomains: ['mail.google.com', 'accounts.google.com'],
   };
+}
+
+export function isLoopbackApiUrl(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    return (
+      (u.protocol === 'http:' || u.protocol === 'https:') &&
+      (u.hostname === '127.0.0.1' || u.hostname === 'localhost' || u.hostname === '[::1]' || u.hostname === '::1')
+    );
+  } catch {
+    return false;
+  }
 }
 
 export interface ScreenpipeObservation {
@@ -53,8 +67,15 @@ function isExcluded(obs: ScreenpipeObservation, cfg: ScreenpipeAdapterConfig): b
   if (cfg.excludedApps.some((app) => obs.appName.toLowerCase().includes(app.toLowerCase()))) {
     return true;
   }
-  if (obs.url && cfg.excludedDomains.some((dom) => obs.url!.toLowerCase().includes(dom.toLowerCase()))) {
-    return true;
+  if (obs.url) {
+    try {
+      const hostname = new URL(obs.url).hostname.toLowerCase();
+      if (cfg.excludedDomains.some((dom) => hostname === dom.toLowerCase() || hostname.endsWith(`.${dom.toLowerCase()}`))) {
+        return true;
+      }
+    } catch {
+      return true;
+    }
   }
   return false;
 }
@@ -76,7 +97,7 @@ export function correlateScreenpipeObservations(
   bookmarks: Array<{ id: string; sourceId: string; sourceUrl: string; capturedAt: string }>,
   observations: ScreenpipeObservation[],
 ): CorrelatedBookmarkContext[] {
-  if (!cfg.enabled) return [];
+  if (!cfg.enabled || !isLoopbackApiUrl(cfg.apiBaseUrl)) return [];
   const results: CorrelatedBookmarkContext[] = [];
   const seen = new Set<string>();
   const cutoffMs = Date.now() - cfg.retentionDays * 86_400_000;
@@ -93,7 +114,7 @@ export function correlateScreenpipeObservations(
         matchBasis = 'canonical_url';
       } else if (obs.url && bm.sourceId && obs.url.includes(bm.sourceId)) {
         matchBasis = 'source_id';
-      } else {
+      } else if (cfg.allowTimestampCorrelation) {
         const bmMs = Date.parse(bm.capturedAt);
         if (Number.isFinite(bmMs) && Math.abs(obsMs - bmMs) <= 120_000) {
           matchBasis = 'timestamp_window';

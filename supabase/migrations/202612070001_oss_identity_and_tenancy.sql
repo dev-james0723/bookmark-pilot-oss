@@ -89,6 +89,11 @@ grant select, insert, update, delete on public.bp_installations, public.bp_users
   to service_role;
 
 -- Tenant-scoped RLS policies for authenticated JWT sessions when multi-user mode is enabled
+create policy bp_workspace_members_self_read on public.bp_workspace_members
+  for select using (
+    user_id = current_setting('app.current_user_id', true)
+  );
+
 create policy bp_workspaces_member_read on public.bp_workspaces
   for select using (
     exists (
@@ -97,17 +102,50 @@ create policy bp_workspaces_member_read on public.bp_workspaces
     )
   );
 
-create policy bp_provider_accounts_workspace_isolation on public.bp_provider_accounts
+create policy bp_provider_accounts_read on public.bp_provider_accounts
+  for select using (
+    exists (
+      select 1 from public.bp_workspace_members m
+      where m.workspace_id = bp_provider_accounts.workspace_id
+        and m.user_id = current_setting('app.current_user_id', true)
+        and (m.role = 'owner' or bp_provider_accounts.user_id = current_setting('app.current_user_id', true))
+    )
+  );
+
+create policy bp_provider_accounts_write on public.bp_provider_accounts
   for all using (
     exists (
       select 1 from public.bp_workspace_members m
-      where m.workspace_id = bp_provider_accounts.workspace_id and m.user_id = current_setting('app.current_user_id', true)
+      where m.workspace_id = bp_provider_accounts.workspace_id
+        and m.user_id = current_setting('app.current_user_id', true)
+        and (m.role = 'owner' or (m.role = 'member' and bp_provider_accounts.user_id = current_setting('app.current_user_id', true)))
+    )
+  ) with check (
+    exists (
+      select 1 from public.bp_workspace_members m
+      where m.workspace_id = bp_provider_accounts.workspace_id
+        and m.user_id = current_setting('app.current_user_id', true)
+        and (m.role = 'owner' or (m.role = 'member' and bp_provider_accounts.user_id = current_setting('app.current_user_id', true)))
     )
   );
 
 create policy bp_instagram_grants_v2_owner_isolation on public.bp_instagram_source_grants_v2
   for all using (
     owner_user_id = current_setting('app.current_user_id', true)
+    and exists (
+      select 1 from public.bp_workspace_members m
+      where m.workspace_id = bp_instagram_source_grants_v2.workspace_id
+        and m.user_id = current_setting('app.current_user_id', true)
+        and m.role = 'owner'
+    )
+  ) with check (
+    owner_user_id = current_setting('app.current_user_id', true)
+    and exists (
+      select 1 from public.bp_workspace_members m
+      where m.workspace_id = bp_instagram_source_grants_v2.workspace_id
+        and m.user_id = current_setting('app.current_user_id', true)
+        and m.role = 'owner'
+    )
   );
 
 commit;

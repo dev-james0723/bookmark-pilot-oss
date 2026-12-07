@@ -88,27 +88,32 @@ class BookmarkPilotRecipe:
         if plan.get("action") in ("reuse", "skip", "unsupported"):
             return {"ok": True, "action": plan.get("action"), "backup_path": None}
         env_file = self.repo_root / ".env.local"
+        backup_dir = self.repo_root / ".bookmark-pilot-backups"
         backup_path = None
         if env_file.exists():
-            backup_path = str(self.repo_root / f".env.local.bak.{os.getpid()}")
-            shutil.copy2(env_file, backup_path)
+            backup_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+            os.chmod(backup_dir, 0o700)
+            dest = backup_dir / f"env.local.bak.{os.getpid()}"
+            fd = os.open(dest, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(fd, "wb") as out_f:
+                out_f.write(env_file.read_bytes())
+            backup_path = str(dest)
         else:
             token_key = base64.b64encode(os.urandom(32)).decode("ascii")
-            env_file.write_text(
-                "\n".join(
-                    [
-                        "BOOKMARK_PILOT_AUTH_MODE=local",
-                        "BOOKMARK_PILOT_DISPLAY_NAME=Personal Library",
-                        "APP_URL=http://localhost:3000",
-                        f"TOKEN_ENCRYPTION_KEY={token_key}",
-                        "BOOKMARK_AI_PROVIDER=none",
-                        "OCS_SHARED_BRAIN_MODE=source_only",
-                        "",
-                    ]
-                ),
-                encoding="utf-8",
-            )
-            os.chmod(env_file, 0o600)
+            content = "\n".join(
+                [
+                    "BOOKMARK_PILOT_AUTH_MODE=local",
+                    "BOOKMARK_PILOT_DISPLAY_NAME=Personal Library",
+                    "APP_URL=http://localhost:3000",
+                    f"TOKEN_ENCRYPTION_KEY={token_key}",
+                    "BOOKMARK_AI_PROVIDER=none",
+                    "OCS_SHARED_BRAIN_MODE=source_only",
+                    "",
+                ]
+            ).encode("utf-8")
+            fd = os.open(env_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "wb") as out_f:
+                out_f.write(content)
         return {"ok": True, "action": "configure", "backup_path": backup_path}
 
     def verify(self, ctx: Any) -> dict[str, Any]:
@@ -132,4 +137,13 @@ class BookmarkPilotRecipe:
         }
 
     def rollback(self, ctx: Any) -> dict[str, Any]:
-        return {"ok": True, "detail": "No destructive changes made; existing user data preserved."}
+        backup_dir = self.repo_root / ".bookmark-pilot-backups"
+        env_file = self.repo_root / ".env.local"
+        if backup_dir.exists():
+            backups = sorted(backup_dir.glob("env.local.bak.*"), reverse=True)
+            if backups:
+                fd = os.open(env_file, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+                with os.fdopen(fd, "wb") as out_f:
+                    out_f.write(backups[0].read_bytes())
+                return {"ok": True, "restored_from": str(backups[0]), "detail": "Restored .env.local from backup."}
+        return {"ok": True, "restored_from": None, "detail": "No prior backup to restore; existing user data preserved."}

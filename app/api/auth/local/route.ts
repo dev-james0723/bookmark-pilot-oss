@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
@@ -17,13 +18,27 @@ export const dynamic = 'force-dynamic';
 
 const bodySchema = z.object({
   displayName: z.string().trim().min(1).max(64).optional(),
-  workspaceId: z.string().regex(/^ws_[a-zA-Z0-9_-]{4,64}$/).optional(),
+  passphrase: z.string().min(1).max(256).optional(),
 }).strict();
+
+function isLoopbackHost(hostname: string): boolean {
+  return hostname === '127.0.0.1' || hostname === 'localhost' || hostname === '[::1]' || hostname === '::1';
+}
+
+function safeEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf-8');
+  const bufB = Buffer.from(b, 'utf-8');
+  if (bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
+}
 
 /**
  * Local-first standalone session bootstrap.
- * Enables using Bookmark Pilot without any X or Instagram account connected.
- * Only active when BOOKMARK_PILOT_AUTH_MODE is 'local' (or X OAuth is unconfigured).
+ * Security boundaries:
+ *   - Only active when BOOKMARK_PILOT_AUTH_MODE=local AND APP_URL is loopback-bound.
+ *   - Strictly requires exact Origin === expectedOrigin (rejects missing Origin).
+ *   - Enforces constant-time passphrase check when BOOKMARK_PILOT_LOCAL_PASSPHRASE is configured.
+ *   - Derives workspaceId strictly server-side (never accepts client-supplied workspaceId).
  */
 export async function POST(request: NextRequest) {
   const authMode = resolveAuthMode();
@@ -42,9 +57,16 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const expectedOrigin = new URL(getAppUrl()).origin;
+  const appUrlObj = new URL(getAppUrl());
+  if (!isLoopbackHost(appUrlObj.hostname)) {
+    return NextResponse.json(
+      { error: 'local-auth-requires-loopback-app-url' },
+      { status: 403, headers: { 'Cache-Control': 'private, no-store' } },
+    );
+  }
+
   const origin = request.headers.get('origin');
-  if (origin && origin !== expectedOrigin) {
+  if (!origin || origin !== appUrlObj.origin) {
     return NextResponse.json(
       { error: 'invalid-origin' },
       { status: 403, headers: { 'Cache-Control': 'private, no-store' } },
@@ -60,8 +82,18 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const requiredPassphrase = process.env.BOOKMARK_PILOT_LOCAL_PASSPHRASE?.trim();
+  if (requiredPassphrase) {
+    if (!parsed.data.passphrase || !safeEqual(parsed.data.passphrase, requiredPassphrase)) {
+      return NextResponse.json(
+        { error: 'invalid-local-passphrase' },
+        { status: 401, headers: { 'Cache-Control': 'private, no-store' } },
+      );
+    }
+  }
+
   const displayName = parsed.data.displayName || getInstallationDisplayName();
-  const workspaceId = parsed.data.workspaceId || 'ws_local_default';
+  const workspaceId = process.env.BOOKMARK_PILOT_DEFAULT_WORKSPACE_ID?.trim() || 'ws_local_default';
   const sealed = encodeAppSession(
     {
       userId: 'usr_local_owner',
@@ -79,7 +111,7 @@ export async function POST(request: NextRequest) {
   );
   response.cookies.set(APP_SESSION_COOKIE, sealed, {
     httpOnly: true,
-    secure: getAppUrl().startsWith('https://'),
+    secure: appUrlObj.protocol === 'https:',
     sameSite: 'lax',
     path: '/',
     maxAge: APP_SESSION_SECONDS,

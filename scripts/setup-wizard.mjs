@@ -114,19 +114,19 @@ function sha256File(filePath) {
 }
 
 function createBackup(reason = 'manual') {
-  mkdirSync(BACKUP_ROOT, { recursive: true });
+  mkdirSync(BACKUP_ROOT, { recursive: true, mode: 0o700 });
+  chmodSync(BACKUP_ROOT, 0o700);
   const ts = new Date().toISOString().replace(/[:.]/g, '-');
   const dir = join(BACKUP_ROOT, `${ts}-${reason}`);
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
   const files = [];
   if (existsSync(ENV_LOCAL)) {
     const dest = join(dir, '.env.local');
-    copyFileSync(ENV_LOCAL, dest);
-    chmodSync(dest, 0o600);
+    writeFileSync(dest, readFileSync(ENV_LOCAL), { mode: 0o600 });
     files.push({ name: '.env.local', sha256: sha256File(dest) });
   }
   const manifest = { schemaVersion: 1, createdAt: new Date().toISOString(), reason, files };
-  writeFileSync(join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  writeFileSync(join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', { mode: 0o600 });
   return { backupDir: dir, manifest };
 }
 

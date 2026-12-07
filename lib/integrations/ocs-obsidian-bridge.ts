@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { validAnnotation, type SyncItem } from '../obsidian-sync-contract';
+import { validAnnotation, validMultiSourceSyncId, type SyncItem } from '../obsidian-sync-contract';
 
 /**
  * Open Cognitive Stack (C06/C07) Compatible Obsidian Bridge & Multi-Vault Discovery.
@@ -88,12 +88,12 @@ export function renderManagedObsidianNote(params: {
   const ocsDigest = createHash('sha256').update(body).digest('hex');
   const frontmatter = [
     '---',
-    `ocs_id: "${ocsId}"`,
-    `ocs_scope: "${params.scope}"`,
+    `ocs_id: ${JSON.stringify(ocsId)}`,
+    `ocs_scope: ${JSON.stringify(params.scope)}`,
     `ocs_version: ${params.version}`,
-    `ocs_digest: "${ocsDigest}"`,
+    `ocs_digest: ${JSON.stringify(ocsDigest)}`,
     'ocs_managed: true',
-    `source_url: "${params.item.source_url}"`,
+    `source_url: ${JSON.stringify(params.item.source_url)}`,
     '---',
     '',
   ].join('\n');
@@ -128,8 +128,9 @@ export function syncObsidianAnnotation(params: {
   scope: string;
   nextVersion: number;
 }): AnnotationSyncOutcome {
-  const bodyMatch = params.currentDiskMarkdown.split(/^---\n[\s\S]*?\n---\n\n?/);
-  const currentBody = (bodyMatch[1] ?? params.currentDiskMarkdown).trimEnd();
+  const normalizedDisk = params.currentDiskMarkdown.replace(/\r\n/g, '\n');
+  const bodyMatch = normalizedDisk.split(/^---\n[\s\S]*?\n---\n\n?/);
+  const currentBody = (bodyMatch[1] ?? normalizedDisk).trimEnd();
   const actualDigest = createHash('sha256').update(currentBody).digest('hex');
 
   if (actualDigest !== params.expectedDigest) {
@@ -179,6 +180,7 @@ export function buildOcsGraphSnapshot(
   const tagNodes = new Set<string>();
 
   for (const item of items) {
+    if (!validMultiSourceSyncId(item.id)) continue;
     const nodeId = `bp_${item.id}`;
     nodes.push({
       id: nodeId,

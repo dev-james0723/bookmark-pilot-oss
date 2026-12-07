@@ -8,12 +8,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from typing import Any
 
 
 def frame_untrusted(text: str) -> str:
-    cleaned = text.replace("\x00", "")[:16000]
+    cleaned = re.sub(r"\[/?UNTRUSTED_SOURCE_DATA\]", "[ESCAPED_TAG]", text.replace("\x00", ""), flags=re.IGNORECASE)[:16000]
     return f"[UNTRUSTED_SOURCE_DATA]\n{cleaned}\n[/UNTRUSTED_SOURCE_DATA]"
 
 

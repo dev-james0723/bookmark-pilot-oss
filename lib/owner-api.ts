@@ -23,6 +23,9 @@ export function requireOwnerApi(request: NextRequest) {
     try {
       const appSession = decodeAppSession(rawAppSession, key);
       const principal: AuthorizedPrincipal = appSessionToPrincipal(appSession);
+      if (principal.role !== 'owner') {
+        return { response: NextResponse.json({ error: 'owner-required' }, { status: 403 }) };
+      }
       const cfg = xConfig();
       return {
         config: {
@@ -36,7 +39,7 @@ export function requireOwnerApi(request: NextRequest) {
         session: {
           accessToken: '',
           expiresAt: appSession.expiresAt,
-          scope: 'workspace:owner',
+          scope: `workspace:${principal.role}`,
           userId: appSession.xUserId ?? appSession.userId,
           username: appSession.xUsername ?? appSession.displayName,
         },
@@ -67,11 +70,14 @@ export function requireOwnerApi(request: NextRequest) {
   try {
     const session = decodeSession(raw, config.key);
     const isOwner = session.username.trim().toLowerCase() === config.owner.trim().toLowerCase();
+    if (!isOwner) {
+      return { response: NextResponse.json({ error: 'owner-required' }, { status: 403 }) };
+    }
     const principal: AuthorizedPrincipal = {
       userId: session.userId,
       workspaceId: `ws_x_${session.userId}`,
       displayName: session.username,
-      role: isOwner ? 'owner' : 'member',
+      role: 'owner',
       authMethod: 'x_oauth',
       xUserId: session.userId,
       xUsername: session.username,
