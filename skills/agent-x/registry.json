@@ -1,0 +1,756 @@
+[
+  {
+    "id": "agent-x-read",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/read — Read saved evidence",
+    "intents": [
+      "read"
+    ],
+    "agents": [
+      "manager",
+      "reader"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/reader.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "read",
+    "specialist": "reader",
+    "contentHash": "aa5fa415c491cc4733d251fd114406c9581b2afba8e18b869f5adad63bd91586"
+  },
+  {
+    "id": "agent-x-recall",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/recall — Recall saved items from fuzzy clues",
+    "intents": [
+      "recall"
+    ],
+    "agents": [
+      "manager",
+      "recall"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/recall.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "recall",
+    "specialist": "recall",
+    "contentHash": "fe2e3d0dd0982f45b8028939e1a06e536b3574fbc3235f3d32df7ff7c9f752c1"
+  },
+  {
+    "id": "agent-x-watch",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/watch — Understand existing Watch It evidence",
+    "intents": [
+      "watch"
+    ],
+    "agents": [
+      "manager",
+      "watch-it"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/watch-it.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "watch",
+    "specialist": "watch-it",
+    "contentHash": "76db5cccd767077945a1aefb83dfd46b25937ab5e6fcc669a7ca201bd6e900b1"
+  },
+  {
+    "id": "agent-x-research",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/research — Compare library evidence; current web requires approved adapter",
+    "intents": [
+      "research"
+    ],
+    "agents": [
+      "manager",
+      "researcher"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/researcher.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "research",
+    "specialist": "researcher",
+    "contentHash": "7f966d5fa13bb826b3a0bc07eae19512e9e3499b595840be6578ce241481794c"
+  },
+  {
+    "id": "agent-x-compare",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/compare — Synthesize evidence across saved sources",
+    "intents": [
+      "compare"
+    ],
+    "agents": [
+      "manager",
+      "synthesizer"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/synthesizer.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "compare",
+    "specialist": "synthesizer",
+    "contentHash": "36f115ccc64a0044f72ab35f593f8fa2b3d025e98380d5b6fdac99258621682e"
+  },
+  {
+    "id": "agent-x-synthesize",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/synthesize — Synthesize evidence across saved sources",
+    "intents": [
+      "synthesize"
+    ],
+    "agents": [
+      "manager",
+      "synthesizer"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/synthesizer.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "synthesize",
+    "specialist": "synthesizer",
+    "contentHash": "8ef45db02751f46da4c1b05b4e4dd950b5ea2845c6be00e79b0ff77efebc8cf7"
+  },
+  {
+    "id": "agent-x-organize",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/organize — Propose organization and connections",
+    "intents": [
+      "organize"
+    ],
+    "agents": [
+      "manager",
+      "librarian"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/librarian.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "organize",
+    "specialist": "librarian",
+    "contentHash": "0651a0596309758024e9c2208eb7f2cb7154f5b5dfe43691355987acca13aec7"
+  },
+  {
+    "id": "agent-x-connect",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/connect — Propose organization and connections",
+    "intents": [
+      "connect"
+    ],
+    "agents": [
+      "manager",
+      "librarian"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/librarian.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "connect",
+    "specialist": "librarian",
+    "contentHash": "a54a88af9e143874698b85fad333e6ab95abc01ede57cea21b72472256833b9b"
+  },
+  {
+    "id": "agent-x-brief",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/brief — Synthesize evidence across saved sources",
+    "intents": [
+      "brief"
+    ],
+    "agents": [
+      "manager",
+      "synthesizer"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/synthesizer.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "brief",
+    "specialist": "synthesizer",
+    "contentHash": "a912c81c162d1c9d6559e1521286bf59affe44680a82246a859291dacf7d8bcc"
+  },
+  {
+    "id": "agent-x-fact-check",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/fact-check — Compare library evidence; current web requires approved adapter",
+    "intents": [
+      "fact-check"
+    ],
+    "agents": [
+      "manager",
+      "researcher"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/researcher.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "fact-check",
+    "specialist": "researcher",
+    "contentHash": "4065581c990a24b6cfb1e1408873cc136c2969c436cebdeef0a016892fc271ad"
+  },
+  {
+    "id": "agent-x-remember",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/remember — Create verified native actions with owner request",
+    "intents": [
+      "remember"
+    ],
+    "agents": [
+      "manager",
+      "operator"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/operator.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "remember",
+    "specialist": "operator",
+    "contentHash": "9b383ffd7af200da5c9faf4789e6cee112f5875e5a5931c882394902524dcf82"
+  },
+  {
+    "id": "agent-x-action",
+    "version": "1.0.0",
+    "kind": "workflow",
+    "active": true,
+    "description": "/action — Create verified native actions with owner request",
+    "intents": [
+      "action"
+    ],
+    "agents": [
+      "manager",
+      "operator"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/specialists/operator.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "command": "action",
+    "specialist": "operator",
+    "contentHash": "32e485ce6ba83676d6a50a4f8a06fc076d4cb9e930ef9b10c3ec7e7a6b880adc"
+  },
+  {
+    "id": "agent-x-tool-library.search",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed library.search boundary",
+    "intents": [
+      "library.search"
+    ],
+    "agents": [
+      "librarian",
+      "recall"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/library.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "library.search",
+    "contentHash": "fa58b28d72a8a1f8771628db55f1bea4297307516ac5aecefaffd5ba5bcd9c5f"
+  },
+  {
+    "id": "agent-x-tool-library.retrieveEvidence",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed library.retrieveEvidence boundary",
+    "intents": [
+      "library.retrieveEvidence"
+    ],
+    "agents": [
+      "reader",
+      "recall",
+      "researcher",
+      "synthesizer",
+      "manager"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/library.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "library.retrieveEvidence",
+    "contentHash": "07ab630e2aae4ff3b2f9314a8d54d45596b1961aefd90e82fd2dc0bb5a507ee3"
+  },
+  {
+    "id": "agent-x-tool-bookmark.get",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed bookmark.get boundary",
+    "intents": [
+      "bookmark.get"
+    ],
+    "agents": [
+      "reader",
+      "recall",
+      "researcher",
+      "watch-it"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/bookmark.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "bookmark.get",
+    "contentHash": "c69301450e3f30b5ea02193ee5665b656dcb343284184b5f22a24a74c495aa7c"
+  },
+  {
+    "id": "agent-x-tool-bookmark.related",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed bookmark.related boundary",
+    "intents": [
+      "bookmark.related"
+    ],
+    "agents": [
+      "librarian"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/bookmark.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "bookmark.related",
+    "contentHash": "c74b728224d302fb5e310e166df4dcd0c76d9e6a4fd20ed880fa9882f073b361"
+  },
+  {
+    "id": "agent-x-tool-video.getAnalysis",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed video.getAnalysis boundary",
+    "intents": [
+      "video.getAnalysis"
+    ],
+    "agents": [
+      "reader",
+      "watch-it"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/video.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "video.getAnalysis",
+    "contentHash": "3c83fde6968db9ccac29c235f0a54909a253b23b5eaff201452686448fa281e9"
+  },
+  {
+    "id": "agent-x-tool-video.searchEvidence",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed video.searchEvidence boundary",
+    "intents": [
+      "video.searchEvidence"
+    ],
+    "agents": [
+      "watch-it"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/video.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "video.searchEvidence",
+    "contentHash": "2de665a57360ae55f0aab8c210a1d215163195caaeb0e9a80489c7b062a738dc"
+  },
+  {
+    "id": "agent-x-tool-project.listFocus",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed project.listFocus boundary",
+    "intents": [
+      "project.listFocus"
+    ],
+    "agents": [
+      "recall",
+      "synthesizer",
+      "operator",
+      "manager"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/projects.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "project.listFocus",
+    "contentHash": "c9377b0175fbe74a54b816aa6dedb21d62e26bb7afc3245842127735916c01dd"
+  },
+  {
+    "id": "agent-x-tool-graph.query",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed graph.query boundary",
+    "intents": [
+      "graph.query"
+    ],
+    "agents": [
+      "librarian",
+      "synthesizer"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/graph.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "graph.query",
+    "contentHash": "62e7ad0542a954fd80e7869e8c0701f6fdf5a393f7c280336d08c8f62e312f37"
+  },
+  {
+    "id": "agent-x-tool-action.list",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed action.list boundary",
+    "intents": [
+      "action.list"
+    ],
+    "agents": [
+      "operator"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/actions.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "action.list",
+    "contentHash": "cee3aea52b2eb8e8457421abcb0cc083c7319204577b2e9eb5013754273cc53c"
+  },
+  {
+    "id": "agent-x-tool-action.create",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed action.create boundary",
+    "intents": [
+      "action.create"
+    ],
+    "agents": [
+      "operator"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/actions.ts",
+    "personalization": "none",
+    "risk": "medium",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "action.create",
+    "contentHash": "f08dff7e58fd5862b42ff662692175b98513d6253c1d1fecb0d1668b4d67088c"
+  },
+  {
+    "id": "agent-x-tool-decision.list",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed decision.list boundary",
+    "intents": [
+      "decision.list"
+    ],
+    "agents": [
+      "operator"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/decisions.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "decision.list",
+    "contentHash": "1bcd97e0574207f7fc6a42ffa6c47c30eb25d1f44c844aa38edf354bd67a9be4"
+  },
+  {
+    "id": "agent-x-tool-decision.remember",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed decision.remember boundary",
+    "intents": [
+      "decision.remember"
+    ],
+    "agents": [
+      "operator"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/decisions.ts",
+    "personalization": "none",
+    "risk": "medium",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "decision.remember",
+    "contentHash": "9a9dd83045f638ef7f9761a29cf513f0d3ff1440084c2b79bc5ed9806d5b7b66"
+  },
+  {
+    "id": "agent-x-tool-watchedSource.list",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed watchedSource.list boundary",
+    "intents": [
+      "watchedSource.list"
+    ],
+    "agents": [
+      "operator"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/watched-sources.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "watchedSource.list",
+    "contentHash": "ce740d07755a4218bdfc1768aeabb6827455ebbb045a23bdb5804504dd1cdf00"
+  },
+  {
+    "id": "agent-x-tool-watchedSource.create",
+    "version": "1.0.0",
+    "kind": "tool",
+    "active": true,
+    "description": "Typed watchedSource.create boundary",
+    "intents": [
+      "watchedSource.create"
+    ],
+    "agents": [
+      "operator"
+    ],
+    "consumers": [
+      "lib/agent-x/tools/index.ts"
+    ],
+    "implementation": "lib/agent-x/tools/watched-sources.ts",
+    "personalization": "none",
+    "risk": "medium",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "tool": "watchedSource.create",
+    "contentHash": "6caba10678ecb28c29d0f682a3a21b0b9e4b8a307b44e7a907ef52fd7e2f0c33"
+  },
+  {
+    "id": "agent-x-evidence",
+    "version": "1.0.1",
+    "kind": "policy",
+    "active": true,
+    "description": "Require retrieved evidence citations",
+    "intents": [
+      "agent-x-evidence"
+    ],
+    "agents": [
+      "manager"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/answer-policy.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts",
+      "tests/agent-x/source-links.test.ts"
+    ],
+    "contentHash": "749e80af74b116645fbcf653a23aa17814c703df7ca0300a67ef6423c5577e06"
+  },
+  {
+    "id": "agent-x-approval",
+    "version": "1.0.0",
+    "kind": "policy",
+    "active": true,
+    "description": "Only owner requests authorize native writes",
+    "intents": [
+      "agent-x-approval"
+    ],
+    "agents": [
+      "manager"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/approvals.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "contentHash": "a79e786eb23a317797c8dc1fabc74800d159eb65dab235adc2062eab47218c18"
+  },
+  {
+    "id": "agent-x-runtime",
+    "version": "1.0.2",
+    "kind": "knowledge",
+    "active": true,
+    "description": "Bookmark Pilot owns state and policy",
+    "intents": [
+      "agent-x-runtime"
+    ],
+    "agents": [
+      "manager"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/harness.ts",
+    "personalization": "overlay_only",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "contentHash": "a669abd30baffe96daa7a0836125e0e14458125e72e70fed6394781111734f26"
+  },
+  {
+    "id": "agent-x-registry-eval",
+    "version": "1.0.0",
+    "kind": "evaluator",
+    "active": true,
+    "description": "Validate capability integrity",
+    "intents": [
+      "agent-x-registry-eval"
+    ],
+    "agents": [
+      "manager"
+    ],
+    "consumers": [
+      "lib/agent-x/manager.ts"
+    ],
+    "implementation": "lib/agent-x/capability-registry.ts",
+    "personalization": "none",
+    "risk": "low",
+    "tests": [
+      "tests/agent-x/runtime.test.ts"
+    ],
+    "contentHash": "03de1d449eadf4aa002edcddbb8e215154366d37eebd8607e449258212970e9a"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "release_candidate": "bookmark-pilot-oss-v1.0.0-rc.1",
+  "source_discovery_revision": "6b087f3c920cbb7b6757fe772373fc52530a225c",
+  "verified_at": "2026-12-07T15:24:00Z",
+  "verify_command": "npm run typecheck && npm run lint && npm test && npm run build",
+  "verify_exit_code": 0,
+  "truth_boundary": "Automated unit, SQL/PGlite RLS, installer, Python OCS pack, and secret-scan gates are verified locally. Live external OAuth/provider sync gates remain PARTIAL or BLOCKED where live owner credentials or external provider authorization are outside this local RC scope.",
+  "gates": [
+    {"id": 1, "name": "Clean installation by a new user", "status": "PASS", "evidence": "tests/oss-acceptance-20-gates.test.ts (Gate 1 & 19) + scripts/setup-wizard.mjs --preview/--apply + integrations/ocs-pack/recipe.py"},
+    {"id": 2, "name": "Standalone operation without social accounts", "status": "PASS", "evidence": "tests/oss-acceptance-20-gates.test.ts (Gate 2): local bp_session + proxy.ts + BOOKMARK_AI_PROVIDER=none"},
+    {"id": 3, "name": "X-only operation", "status": "PARTIAL", "evidence": "BYO OAuth2 PKCE config, observation-vs-verified separation, and x-multi SQL/unit suites PASS; live X API OAuth token exchange BLOCKED (requires user-owned X Developer App credentials)"},
+    {"id": 4, "name": "Instagram-only operation without X identity", "status": "PASS", "evidence": "tests/oss-acceptance-20-gates.test.ts (Gate 4) + supabase/migrations/202612070001_oss_identity_and_tenancy.sql"},
+    {"id": 5, "name": "Dual-platform operation", "status": "PASS", "evidence": "tests/oss-acceptance-20-gates.test.ts (Gate 5, 6 & 10): TenantWorkspaceRegistry + X & Instagram co-existence"},
+    {"id": 6, "name": "Account isolation", "status": "PASS", "evidence": "Negative cross-tenant tests PASS + RLS SQL tests (tests/agent-x/rls.test.ts, tests/instagram-source.test.ts)"},
+    {"id": 7, "name": "Real supported source import", "status": "PASS", "evidence": "Official Meta JSON/ZIP export & URL share capture verified in tests/instagram-saved-import.test.ts and Gate 7"},
+    {"id": 8, "name": "Incremental synchronization and restart recovery", "status": "PARTIAL", "evidence": "Cursor/CAS/idempotency tests PASS; live private Instagram connector observed active (80 collections, accepted_pages); live X incremental poll BLOCKED without production DB credentials"},
+    {"id": 9, "name": "Duplicate-free retries", "status": "PASS", "evidence": "Idempotency keys verified across Instagram import, Collection CAS, and OCS Shared Brain adapter"},
+    {"id": 10, "name": "Token/grant revocation", "status": "PASS", "evidence": "Provider disconnect, collection agent revocation, and Shared Brain grant revocation verified"},
+    {"id": 11, "name": "Existing feature parity", "status": "PASS", "evidence": "docs/FEATURE-PARITY-INVENTORY.json (59 API routes, 14 UI surfaces, 102 lib modules, 20 migrations — 0 silent removals) + all 87 Vitest suites PASS"},
+    {"id": 12, "name": "Obsidian two-way annotation synchronization", "status": "PASS", "evidence": "Multi-source IDs + OCS managed frontmatter + SHA-256 digest conflict preservation verified in Gate 12 & tests/obsidian-native-sync.test.ts"},
+    {"id": 13, "name": "Selective Shared Brain ingestion", "status": "PASS", "evidence": "Default source_only blocks publication; selective allowlist + candidate-only tier verified in Gate 13"},
+    {"id": 14, "name": "Independent retrieval by a different authorized agent", "status": "PASS", "evidence": "Gate 14 verifies readerAgentId !== writerAgentId exact digest/version readback (same-agent self-readback rejected); live external multi-agent OCS daemon run NOT_RUN in CI"},
+    {"id": 15, "name": "Unauthorized agent retrieval rejection", "status": "PASS", "evidence": "Gate 15 verifies BRAIN_AGENT_UNAUTHORIZED and BRAIN_SCOPE_DENIED for rogue and cross-workspace agents"},
+    {"id": 16, "name": "Correction propagation", "status": "PASS", "evidence": "Gate 16 verifies versioned correction propagation while preserving independent user-authored notes"},
+    {"id": 17, "name": "Dashboard status accuracy", "status": "PASS", "evidence": "GET /api/ocs/health + Gate 17 verify OCS C14 CapabilityHealth without simulated success"},
+    {"id": 18, "name": "Offline and mobile-supported functionality", "status": "PASS", "evidence": "tests/offline-knowledge.test.ts, tests/offline-snapshot-concurrency.test.ts, tests/collections-ui-offline.test.ts, and sanitized iOS Share extension"},
+    {"id": 19, "name": "Installation upgrade and rollback", "status": "PASS", "evidence": "Gate 1 & 19 verify SHA-256 backup manifest, upgrade, and exact .env.local rollback"},
+    {"id": 20, "name": "Secret-free public release candidate", "status": "PASS", "evidence": "Zero matches for credentials, tokens, private handles, private paths, or private URLs across working tree and clean Git history"}
+  ]
+}

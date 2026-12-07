@@ -1,0 +1,7 @@
+# X Instant Wake (experimental, Chrome MV3)
+
+This is a best-effort click observer, **not** a native X webhook and not proof a bookmark was saved. It wakes the existing cost-gated `/api/social-feed` endpoint, which runs the official X API verifier. The 5-minute per-account minimum interval still applies; a click does not guarantee a new paid read immediately. X UI changes, multiple account ambiguity, network failures and browser shutdown can cause missed events.
+
+Install via `chrome://extensions` > Developer mode > Load unpacked and select this folder. Open extension Options; paste an existing Bookmark Pilot **read_wake** token, enable, and save. Do not place credentials in code, screenshots or chat. Confirm the correct browser profile and the actual X account. Test with a new bookmark on each account and verify authoritative per-account `last_success_at` in Bookmark Pilot. This does **not** cover the native iPhone X app. For iPhone, use the official API reconciliation flow or a separately developed, user-invoked Share Extension.
+
+Security: a revocable short-scope token is stored only in extension local storage and sent only to Bookmark Pilot; never sent to x.com or injected into content scripts. The extension has no X OAuth tokens. Disable or revoke immediately if compromised. Content scripts do not inspect private post text. Avoid installing in untrusted shared browser profiles.

@@ -1,0 +1,19 @@
+services:
+  bookmark-pilot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      - NODE_ENV=production
+      - BOOKMARK_PILOT_AUTH_MODE=${BOOKMARK_PILOT_AUTH_MODE:-local}
+      - OCS_SHARED_BRAIN_MODE=${OCS_SHARED_BRAIN_MODE:-source_only}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/ocs/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

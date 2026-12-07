@@ -1,0 +1,3 @@
+# Preserve raw command output and the generated empty annotation area.
+docs/agent-knowledge-repair-20261018/*.log -whitespace
+docs/agent-knowledge-repair-20261018/fixtures/markdown-preview/*.md whitespace=-blank-at-eof

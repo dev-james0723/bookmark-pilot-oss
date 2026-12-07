@@ -1,0 +1,9 @@
+{
+  "id": "bookmark-pilot-bridge",
+  "name": "Bookmark Pilot Bridge",
+  "version": "0.3.0",
+  "minAppVersion": "1.5.0",
+  "description": "Connect a selected vault to your Bookmark Pilot instance and synchronize saved X posts and explicit annotations.",
+  "author": "Bookmark Pilot",
+  "isDesktopOnly": true
+}

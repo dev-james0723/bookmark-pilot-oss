@@ -1,0 +1,15 @@
+Bookmark Pilot — Open Source Edition
+Copyright 2026 Bookmark Pilot Contributors
+
+This product includes original reusable software licensed under the Apache License, Version 2.0.
+
+Third-Party Dependency & License Notices:
+- Full SPDX inventory is maintained in docs/SPDX-LICENSE-INVENTORY.json.
+- `gsap` and `@gsap/react` are external npm dependencies governed by the GSAP Standard
+  "No Charge" License (https://gsap.com/standard-license), which is a non-OSI license.
+  No GSAP source code is vendored in this repository. Downstream commercial/SaaS
+  deployments should review GSAP's license terms or disable GSAP animations.
+- `@img/sharp-libvips-*` are optional transitive native dependencies of Next.js/sharp
+  licensed under LGPL-3.0-or-later and are not statically bundled into this repository.
+- UI mail layout template reference (`docs/ui-mail-v3/template-source/LICENSE.md`) retains
+  its original upstream license notice.

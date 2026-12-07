@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VideoAnalysisResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary_zh_hant",
+    "key_points",
+    "visual_highlights",
+    "spoken_highlights",
+    "why_useful",
+    "relevant_projects",
+    "confidence",
+    "transcript_source",
+    "analysis_limitations"
+  ],
+  "properties": {
+    "summary_zh_hant": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "key_points": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["timestamp", "title", "detail"],
+        "properties": {
+          "timestamp": { "type": "string", "pattern": "^\\d{2}:\\d{2}(?::\\d{2})?$" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "detail": { "type": "string", "minLength": 1, "maxLength": 800 }
+        }
+      }
+    },
+    "visual_highlights": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["timestamp", "observation"],
+        "properties": {
+          "timestamp": { "type": "string", "pattern": "^\\d{2}:\\d{2}(?::\\d{2})?$" },
+          "observation": { "type": "string", "minLength": 1, "maxLength": 800 }
+        }
+      }
+    },
+    "spoken_highlights": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["timestamp", "quote_or_summary"],
+        "properties": {
+          "timestamp": { "type": "string", "pattern": "^\\d{2}:\\d{2}(?::\\d{2})?$" },
+          "quote_or_summary": { "type": "string", "minLength": 1, "maxLength": 800 }
+        }
+      }
+    },
+    "why_useful": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1600
+    },
+    "relevant_projects": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "enum": ["D Festival", "Raffi", "Token Pilot", "PonderBean", "Bookmark Pilot", "Music & teaching"]
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "transcript_source": {
+      "type": "string",
+      "enum": ["native_captions", "whisper", "none"]
+    },
+    "analysis_limitations": {
+      "type": "string",
+      "maxLength": 1600
+    }
+  }
+}

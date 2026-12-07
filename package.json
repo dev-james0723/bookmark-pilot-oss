@@ -1,0 +1,55 @@
+{
+  "name": "bookmark-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22 <26"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "benchmark:retrieval": "node scripts/run-retrieval-benchmark.mjs",
+    "lint": "eslint .",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build",
+    "pretest": "node scripts/check-agent-x-registry.mjs",
+    "check:agent-x": "node scripts/check-agent-x-registry.mjs",
+    "test:agent-x:browser": "playwright test -c tests/browser/agent-x.config.ts"
+  },
+  "dependencies": {
+    "@gsap/react": "latest",
+    "@openai/agents": "0.18.0",
+    "@phosphor-icons/react": "latest",
+    "@radix-ui/react-dialog": "latest",
+    "@supabase/ssr": "latest",
+    "@supabase/supabase-js": "latest",
+    "@vercel/oidc": "3.8.9",
+    "gsap": "3.13.0",
+    "motion": "14.4.0",
+    "next": "16.3.6",
+    "openai": "7.23.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "latest",
+    "web-push": "^3.6.7",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@electric-sql/pglite": "latest",
+    "@playwright/test": "latest",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
+    "@vitejs/plugin-react": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "16.3.6",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest"
+  }
+}

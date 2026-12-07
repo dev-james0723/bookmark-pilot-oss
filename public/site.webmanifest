@@ -1,0 +1,33 @@
+{
+  "name": "Bookmark Pilot",
+  "short_name": "Bookmark Pilot",
+  "description": "A smarter way to keep what matters.",
+  "start_url": "/library",
+  "display": "standalone",
+  "background_color": "#f1f0eb",
+  "theme_color": "#102b50",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/bookmark-pilot-mark.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any"
+}

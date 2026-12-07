@@ -1,0 +1,1415 @@
+{
+  "schema_version": 1,
+  "source_revision": "6b087f3c920cbb7b6757fe772373fc52530a225c",
+  "generated_at": "2026-12-07T15:12:00Z",
+  "policy": "no_silent_feature_removal",
+  "summary": {
+    "api_routes": 59,
+    "ui_surfaces": 14,
+    "lib_modules": 102,
+    "database_migrations": 20,
+    "edge_functions": 11,
+    "integration_files": 41,
+    "scripts": 20
+  },
+  "capabilities": [
+    {
+      "id": "CAP-01",
+      "name": "Bookmark Library & Original Source Reader",
+      "status": "preserved",
+      "surfaces": [
+        "app/(app)/library/page.tsx",
+        "lib/domain.ts",
+        "lib/store.ts"
+      ]
+    },
+    {
+      "id": "CAP-02",
+      "name": "UI Design System & Responsive Desktop/Mobile Shell",
+      "status": "preserved",
+      "surfaces": [
+        "app/(app)/layout.tsx",
+        "app/(app)/workspace-shell.tsx",
+        "DESIGN.md"
+      ]
+    },
+    {
+      "id": "CAP-03",
+      "name": "Eight Taxonomy Categories & Visual Identities",
+      "status": "preserved",
+      "surfaces": [
+        "lib/taxonomy.ts",
+        "lib/domain.ts"
+      ]
+    },
+    {
+      "id": "CAP-04",
+      "name": "Smart Views & Advanced Filtering",
+      "status": "preserved",
+      "surfaces": [
+        "app/(app)/library/page.tsx",
+        "lib/collection-intelligence.ts"
+      ]
+    },
+    {
+      "id": "CAP-05",
+      "name": "Search, Semantic Retrieval & Bilingual Queries",
+      "status": "preserved",
+      "surfaces": [
+        "lib/library-retrieval.ts",
+        "lib/agent-x/retrieval-adapter.ts",
+        "app/api/search/route.ts"
+      ]
+    },
+    {
+      "id": "CAP-06",
+      "name": "X Official Embeds & Source Fallback",
+      "status": "preserved",
+      "surfaces": [
+        "app/(app)/library/",
+        "lib/x-oauth.ts"
+      ]
+    },
+    {
+      "id": "CAP-07",
+      "name": "Watch It, Video Playback & Timestamps",
+      "status": "preserved",
+      "surfaces": [
+        "lib/agent-x/specialists/watch-it.ts",
+        "lib/agent-x/tools/video.ts",
+        "scripts/video-worker/"
+      ]
+    },
+    {
+      "id": "CAP-08",
+      "name": "Transcript, OCR & Media Analysis",
+      "status": "preserved",
+      "surfaces": [
+        "lib/ai-analysis.ts",
+        "lib/analysis-worker.ts",
+        "supabase/migrations/202609240004_video_analysis.sql"
+      ]
+    },
+    {
+      "id": "CAP-09",
+      "name": "AI Summaries & Structured Analysis (BYO/Local/None)",
+      "status": "generalized",
+      "surfaces": [
+        "lib/ai-analysis.ts",
+        "lib/ai-providers.ts",
+        "lib/agent-x/config.ts"
+      ]
+    },
+    {
+      "id": "CAP-10",
+      "name": "Agent X & Ask Library + Conversation Continuity & Citations",
+      "status": "preserved",
+      "surfaces": [
+        "lib/agent-x/",
+        "app/api/agent-x/"
+      ]
+    },
+    {
+      "id": "CAP-11",
+      "name": "Collection Intelligence & Collection-to-Agent Mappings",
+      "status": "generalized",
+      "surfaces": [
+        "lib/collection-intelligence.ts",
+        "lib/collection-store.ts",
+        "lib/integrations/universal-agents.ts",
+        "app/(app)/collections/page.tsx"
+      ]
+    },
+    {
+      "id": "CAP-12",
+      "name": "Proactive Research, Feedback, Corrections & Preferences",
+      "status": "preserved",
+      "surfaces": [
+        "lib/collection-actions.ts",
+        "lib/agent-x/tools/decisions.ts"
+      ]
+    },
+    {
+      "id": "CAP-13",
+      "name": "Projects, Tags, Notes & Annotations",
+      "status": "preserved",
+      "surfaces": [
+        "app/(app)/projects/page.tsx",
+        "lib/agent-x/tools/projects.ts",
+        "lib/obsidian-sync-contract.ts"
+      ]
+    },
+    {
+      "id": "CAP-14",
+      "name": "Offline/PWA Functionality",
+      "status": "preserved",
+      "surfaces": [
+        "app/(app)/offline/page.tsx",
+        "lib/offline-db.ts",
+        "public/"
+      ]
+    },
+    {
+      "id": "CAP-15",
+      "name": "Import, Export, Deduplication & Data Portability",
+      "status": "preserved",
+      "surfaces": [
+        "lib/instagram-saved-import.ts",
+        "lib/markdown-export.ts",
+        "lib/knowledge-markdown.ts"
+      ]
+    },
+    {
+      "id": "CAP-16",
+      "name": "X Multi-Account OAuth2 PKCE + Budget Controls",
+      "status": "generalized",
+      "surfaces": [
+        "lib/x-oauth.ts",
+        "lib/x-multi.ts",
+        "lib/providers/x-adapter.ts"
+      ]
+    },
+    {
+      "id": "CAP-17",
+      "name": "Instagram Saved Collections (Export/Share/Graph/Local Connector)",
+      "status": "generalized",
+      "surfaces": [
+        "lib/instagram-source.ts",
+        "lib/instagram-saved-import.ts",
+        "lib/providers/instagram-adapter.ts"
+      ]
+    },
+    {
+      "id": "CAP-18",
+      "name": "Obsidian Bridge, Vault Discovery & Native Graph View",
+      "status": "extended",
+      "surfaces": [
+        "integrations/obsidian-bookmark-pilot/",
+        "lib/obsidian-sync-contract.ts",
+        "lib/integrations/ocs-obsidian-bridge.ts"
+      ]
+    },
+    {
+      "id": "CAP-19",
+      "name": "Shared Brain / Memory MCP Adapter (OCS C03/C05)",
+      "status": "extended",
+      "surfaces": [
+        "lib/integrations/ocs-shared-brain.ts",
+        "integrations/ocs-pack/memory_source_adapter.py"
+      ]
+    },
+    {
+      "id": "CAP-20",
+      "name": "Screenpipe Optional Context Adapter",
+      "status": "extended",
+      "surfaces": [
+        "lib/integrations/screenpipe-adapter.ts"
+      ]
+    },
+    {
+      "id": "CAP-21",
+      "name": "Unified OCS Dashboard Health Contract (OCS C14)",
+      "status": "extended",
+      "surfaces": [
+        "lib/integrations/ocs-dashboard.ts",
+        "app/api/ocs/health/route.ts"
+      ]
+    },
+    {
+      "id": "CAP-22",
+      "name": "Standalone & Multi-Tenant Identity + RLS Isolation",
+      "status": "generalized",
+      "surfaces": [
+        "lib/identity/installation.ts",
+        "lib/identity/session.ts",
+        "proxy.ts",
+        "supabase/migrations/202612070001_oss_identity_and_tenancy.sql"
+      ]
+    },
+    {
+      "id": "CAP-23",
+      "name": "Approval, Consent, Privacy & Auditing Protections",
+      "status": "preserved",
+      "surfaces": [
+        "lib/agent-x/approvals.ts",
+        "lib/owner-api.ts",
+        "lib/collection-actions.ts"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "app/api/actions/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/agent-x/connection/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/agent-x/context/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/agent-x/runs/[id]/cancel/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/agent-x/runs/[id]/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/agent-x/threads/[id]/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/agent-x/threads/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/agent-x/turns/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/analysis/backfill/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/collections/bridge/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/collections/instagram/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/collections/instagram/source/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/collections/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/collections/token/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/cron/maintenance/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/cron/notifications-12utc/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/cron/notifications-13utc/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/cron/notifications/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/cron/x-incremental/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/cron/x-sync-10utc/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/cron/x-sync-9utc/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/cron/x-sync/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/decisions/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/intelligence/run/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/internal/bookmark-sync-repair-7f3c21a9/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/library/ask/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/library/bookmark/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/library/bookmarks/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/library/export/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/notifications/rules/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/notifications/subscription/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/notifications/test/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/obsidian/sync/route.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/offline/snapshot/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/social-feed/actions/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/social-feed/events/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/social-feed/issue/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/social-feed/revoke/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/social-feed/route.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/sync/full/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video-worker/claim/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video-worker/complete/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video-worker/fail/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video-worker/sync/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video/complete/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video/control/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video/fallback-analysis/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video/stream/[id]/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video/thumbnail/[id]/[index]/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/video/watch-now/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/watch/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/x/accounts/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/x/bookmarks/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/x/callback/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/x/connect/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/x/disconnect/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/x/monitoring/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/x/persist/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/api/x/status/route.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    }
+  ],
+  "ui_pages": [
+    {
+      "path": "app/(app)/collections/[collectionId]/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/collections/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/graph/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/layout.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/library/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/notifications/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/offline/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/projects/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/review/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/settings/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/(app)/today/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/layout.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "app/signin/page.tsx",
+      "classification": "preserved",
+      "present_in_rc": true
+    }
+  ],
+  "lib_modules": [
+    {
+      "path": "lib/agent-x/answer-policy.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/api.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/approvals.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/capability-compiler.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/capability-registry.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/client-connection.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/config.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/context.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/contracts.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/conversation-history.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/events.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/evidence-url.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/graph-adapter.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/harness.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/index.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/local-recall.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/manager.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/memory.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/model-router.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/owner-session.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/providers/openai-sdk.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/retrieval-adapter.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/server-events.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/server.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/service.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/session.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/specialists/index.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/specialists/librarian.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/specialists/operator.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/specialists/reader.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/specialists/recall.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/specialists/researcher.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/specialists/synthesizer.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/specialists/watch-it.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tool-registry.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/actions.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/bookmark.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/decisions.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/graph.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/index.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/library.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/notifications.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/projects.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/video.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/tools/watched-sources.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/agent-x/trace.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/ai-analysis.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/analysis-worker.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/bookmark-metadata.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/collection-actions.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/collection-http.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/collection-intelligence.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/collection-offline.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/collection-retrieval.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/collection-store.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/context-feed.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/daily-bookmark-pipeline.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/domain.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/email-template.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/email.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/feed-page.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/instagram-saved-import.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/instagram-source.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/intelligence.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/knowledge-markdown.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/library-chunks.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/library-evidence.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/library-inventory.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/library-retrieval.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/library-search.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/library-view.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/markdown-export.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/notification-policy.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/obsidian-bridge-browser.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/obsidian-frame-stream.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/obsidian-graph.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/obsidian-native-h264.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/obsidian-native-input-queue.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/obsidian-native-view-contract.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/obsidian-sync-contract.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/obsidian-vault-browser.ts",
+      "classification": "extended_ocs_compatible",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/offline-db.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/owner-api.ts",
+      "classification": "generalized_identity_tenancy",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/presentation.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/proactive.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/push.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/security.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/social-feed.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/store.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/sync.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/taxonomy.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/video-analysis.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/video-fallback-analysis.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/video-moments.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/video-store.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/video-stream.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/video-worker-auth.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/workspace-summary.ts",
+      "classification": "preserved",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/x-embed.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/x-multi.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/x-oauth.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    },
+    {
+      "path": "lib/x-session.ts",
+      "classification": "generalized_provider",
+      "present_in_rc": true
+    }
+  ],
+  "migrations": [
+    {
+      "path": "supabase/migrations/202609240001_bookmark_pilot_sync.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/202609240004_video_analysis.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20260927034254_bookmark_library_intelligence_v2_p0.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20260927040828_bookmark_library_intelligence_v2_hardening.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20260927044609_bookmark_agent_x_runtime.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20260927060523_bookmark_agent_x_runtime_privileges.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20261018154317_bookmark_evidence_provenance.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/202611220001_x_multi_account_sync.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20261123015356_add_x_account_saves_bookmark_fk_index.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20261123023755_backup_two_x_before_monitoring.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20261123023825_owner_x_monitoring_control.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20261123035900_owner_x_unlimited_spending.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20261123043500_x_bookmark_instant_events.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/202611250001_owner_share.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/202611250002_private_context.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/202611260001_collection_intelligence.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/202611290001_collection_scoped_read.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/202611290002_collection_verified_binding.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/202611290003_collection_worker_proposals.sql",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/migrations/20261129123541_instagram_instagrapi_source_grants.sql",
+      "present_in_rc": true
+    }
+  ],
+  "edge_functions": [
+    {
+      "path": "supabase/functions/bookmark-pilot-embed/index.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/agent-x-presentation.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/agent-x-state.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/collection-binding-proof.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/collection-state.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/index.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/library-read.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/logic.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/obsidian-note.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/owner-share-request.ts",
+      "present_in_rc": true
+    },
+    {
+      "path": "supabase/functions/bookmark-pilot-store/video-moments.ts",
+      "present_in_rc": true
+    }
+  ],
+  "integrations": [
+    {
+      "path": "integrations/ios-x-bookmark-share/App/BookmarkPilotShareApp.swift",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/ios-x-bookmark-share/BookmarkPilotShare.xcodeproj/project.pbxproj",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/ios-x-bookmark-share/BookmarkPilotShare.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/ios-x-bookmark-share/Extension/Info.plist",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/ios-x-bookmark-share/Extension/ShareReceiptStorage.swift",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/ios-x-bookmark-share/Extension/ShareViewController.swift",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/ios-x-bookmark-share/README.md",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/ios-x-bookmark-share/Tests/ShareReceiptStorageTest.swift",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/ios-x-bookmark-share/project.yml",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/README.md",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/bridge.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/build.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/core.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/discovery.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/graph-policy.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/main.js",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/manifest.json",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/native-compositor.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/native-stream.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/native-video-host.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/native-view.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/plugin.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/repair-vault.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/scope.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-bookmark-pilot/setup.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/Cargo.lock",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/Cargo.toml",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/scripts/stage-helper.cjs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/scripts/verify-approved-window.py",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/src/capture.rs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/src/main.rs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/src/packet.rs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/vendor/glass/LICENSE",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/vendor/glass/encode.rs",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/obsidian-native-video/vendor/glass/upstream.json",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/x-bookmark-extension/README.md",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/x-bookmark-extension/background.js",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/x-bookmark-extension/content.js",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/x-bookmark-extension/manifest.json",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/x-bookmark-extension/options.html",
+      "present_in_rc": true
+    },
+    {
+      "path": "integrations/x-bookmark-extension/options.js",
+      "present_in_rc": true
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8fafc">
+<title>Bookmark Pilot · 離線收藏庫</title>
+<style>
+:root{--bg:#f8fafc;--surface:#fff;--soft:#f4f4f5;--line:#e4e4e7;--ink:#18181b;--muted:#52525b;--accent:#1d4ed8;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}body{min-height:100dvh}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:28px;height:28px}.brand strong{font-size:14px}.badge{padding:4px 8px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:var(--soft);font-size:12px}
+main{padding:24px;max-width:1120px;margin:auto}h1{font-size:24px;line-height:1.4;margin:0 0 16px;font-weight:600}.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.search{flex:1;min-width:180px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:10px 12px;min-height:44px;font-size:16px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-block:12px;color:var(--muted);font-size:12px;line-height:1.6}
+.notice{color:var(--muted);font-size:13px;line-height:1.65;margin-block:16px}.notice summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.notice p{margin:0 0 12px}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.card{min-width:0;min-height:112px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);text-align:left;color:inherit;padding:16px;display:flex;flex-direction:column;gap:8px}.card:last-child{border-bottom:0}.card:hover{background:var(--soft)}.visual{display:flex;align-items:center;gap:8px}.visual span{padding:2px 6px;border-radius:4px;font-size:12px;font-weight:600}.body{min-width:0}.body small{color:var(--muted);font-size:12px}.body h2{font-size:14px;line-height:1.5;margin:8px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.body p{color:var(--muted);font-size:13px;line-height:1.65;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tone-blue{background:#dcecff;color:#234e7b}.tone-violet{background:#eee3ff;color:#5d3c88}.tone-orange{background:#ffe7d2;color:#8a4a16}.tone-coral{background:#ffe0de;color:#8b3e3b}.tone-green{background:#dff1df;color:#315f38}.tone-teal{background:#d9efed;color:#2e6663}.tone-gold{background:#f6edcc;color:#725d13}.tone-slate{background:#e8ecef;color:#4c5862}
+.modal{padding:0;border:1px solid var(--line);border-radius:8px;width:min(760px,calc(100vw - 48px));max-width:100%;height:min(820px,calc(100dvh - 48px));max-height:none;color:var(--ink);background:var(--surface);overflow:hidden}.modal::backdrop{background:rgb(15 23 42 / .42)}.panel{height:100%;display:flex;flex-direction:column;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line)}.panel-head>div{min-width:0;overflow-wrap:anywhere}.panel-head strong{font-size:12px}.close{flex:0 0 44px;width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:24px}.content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px;overflow-wrap:anywhere}.content h2{font-size:26px;line-height:1.4;margin:0 0 16px;font-weight:600}.sub{color:var(--muted);font-size:12px;line-height:1.6}.section{padding:20px 0;border-top:1px solid var(--line)}.section h3{font-size:16px;margin:0 0 12px}.section p{font-size:16px;line-height:1.7;margin:0 0 12px}.video{display:block;width:100%;max-height:50dvh;background:#000;border-radius:6px;margin:12px 0}.moments{display:grid;gap:12px;margin-top:16px}.moment{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0;background:var(--surface);color:inherit;text-align:left;min-height:44px}.moment img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--soft)}.moment time{color:var(--accent);font-size:12px}.moment strong{display:block;margin:4px 0;font-size:14px;line-height:1.5}.moment p{color:var(--muted);font-size:14px;line-height:1.65}.empty{padding:24px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-size:16px;line-height:1.7}
+.reconnect{display:none;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:14px}.online .reconnect{display:inline-flex}
+@media(max-width:700px){header{padding-inline:16px}main{padding:16px}h1{font-size:22px}.grid{grid-template-columns:minmax(0,1fr)}.modal{inset:0;margin:0;width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}.panel-head,.content{padding:16px}.moment{grid-template-columns:88px minmax(0,1fr)}.content h2{font-size:24px}}
+@media(prefers-color-scheme:dark){:root{--bg:#191a1e;--surface:#202126;--soft:#292b32;--line:#3c3f48;--ink:#f4f4f5;--muted:#bfc2ce;--accent:#9ac4ff;color-scheme:dark}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.collection-offline-section{margin:0 0 28px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.collection-offline-section h2{margin:0 0 10px;font-size:19px;line-height:1.5}.collection-offline-section>p{color:var(--muted);font-size:13px;line-height:1.7}
+.collection-offline-list{display:grid;gap:16px;margin-top:16px}.collection-offline-card{padding:16px 0;border-top:1px solid var(--line)}
+.collection-offline-card h3{font-size:16px;line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere}.collection-offline-card h4{font-size:14px;line-height:1.6;margin:12px 0 6px;overflow-wrap:anywhere}
+.collection-offline-card p,.collection-offline-card li{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.collection-offline-body{white-space:pre-wrap}.collection-offline-meta{color:var(--muted);font-size:12px!important}
+.collection-offline-card button{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--surface);font-size:13px}
+.collection-offline-card details{margin-top:12px}.collection-offline-card summary{width:fit-content;max-width:100%;min-height:36px;padding:6px 0;color:var(--accent);font-size:13px;cursor:pointer}
+.collection-offline-card blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid var(--line);background:var(--soft)}
+.collection-offline-card blockquote p{margin:0}.collection-offline-card cite{display:block;margin-top:8px;font-size:12px;font-style:normal;color:var(--muted)}
+.collection-offline-card a{color:var(--accent)}.collection-offline-item{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.collection-offline-section{padding:16px}.collection-offline-section h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/brand/bookmark-pilot-mark.png" alt=""><strong>Bookmark Pilot</strong></div><span class="badge" id="networkBadge" role="status">離線</span></header>
+<main>
+  <h1>離線收藏庫</h1>
+  <section class="collection-offline-section" aria-labelledby="collectionOfflineTitle">
+    <h2 id="collectionOfflineTitle">離線主題空間</h2>
+    <p>只讀取你喺呢個瀏覽器明確保存嘅 collection 文字、證據同筆記。圖片同影片檔案未包含喺呢份主題副本；同步、agent 同最新記憶需要連線核實。</p>
+    <div class="tools"><input id="collectionOfflineSearch" class="search" type="search" aria-label="搜尋已保存主題文字" placeholder="搜尋已保存嘅主題文字…" autocomplete="off"><a class="reconnect" href="/collections">返回線上主題空間</a></div>
+    <p id="collectionOfflineStatus" class="notice" role="status">正在讀取已選主題副本…</p>
+    <div id="collectionOfflineList" class="collection-offline-list"></div>
+  </section>
+  <div class="tools"><input id="search" class="search" type="search" aria-label="搜尋離線收藏" placeholder="搜尋已儲存的收藏…" autocomplete="off"><button class="reconnect" onclick="location.href='/library'">返回收藏庫</button></div>
+  <div class="meta" role="status"><span id="savedAt">正在載入副本…</span><span id="videoCount"></span><span id="resultCount"></span></div>
+  <details class="notice"><summary>離線時可以使用哪些內容？</summary><p>可閱讀這部裝置已儲存的收藏、摘要、時間點、圖片及完整下載的影片。X 原帖、同步及新分析需要連線。</p></details>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden role="status">尚未準備離線副本。連線後開啟收藏庫準備。</div>
+</main>
+<dialog id="modal" class="modal" aria-labelledby="modalTitle">
+  <div class="panel">
+    <div class="panel-head"><div><strong id="modalTag"></strong><div class="sub" id="modalAuthor"></div></div><button class="close" id="close" aria-label="關閉離線閱讀器">×</button></div>
+    <div class="content" tabindex="0">
+      <h2 id="modalTitle"></h2>
+      <section class="section"><h3>收藏摘要</h3><p id="postSummary"></p></section>
+      <section class="section" id="videoSection" hidden>
+        <h3>Watch It · 離線影片</h3>
+        <p id="videoAvailability" role="status"></p>
+        <video id="video" class="video" controls playsinline preload="metadata"></video>
+        <p id="videoSummary"></p>
+        <div id="moments" class="moments"></div>
+      </section>
+      <section class="section"><h3>與工作的關係</h3><p id="why"></p></section>
+    </div>
+  </div>
+</dialog>
+<script>
+const DB_NAME='bookmark-pilot-offline',DB_VERSION=2,SNAPSHOT_STORE='snapshots',VIDEO_STORE='videos',LIBRARY_KEY='library-v2';
+const tones={'Technology':'blue','Design':'violet','Automation & Systems':'orange','Media & Content':'coral','Business & Product':'green','Research & Knowledge':'teal','Music & Teaching':'gold','Personal / Reference':'slate'};
+let snapshot=null,currentUrl=null,currentItem=null,opener=null,pendingSeek=null,composing=false,cachedIds=new Set();
+const modal=document.getElementById('modal'),video=document.getElementById('video');
+function openDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(SNAPSHOT_STORE))db.createObjectStore(SNAPSHOT_STORE);if(!db.objectStoreNames.contains(VIDEO_STORE))db.createObjectStore(VIDEO_STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function get(store,key){const db=await openDb();try{return await new Promise((resolve,reject)=>{const req=db.transaction(store,'readonly').objectStore(store).get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}finally{db.close();}}
+async function getAllKeys(store){const db=await openDb();try{return await new Promise((resolve,reject)=>{const req=db.transaction(store,'readonly').objectStore(store).getAllKeys();req.onsuccess=()=>resolve(req.result.map(String));req.onerror=()=>reject(req.error);});}finally{db.close();}}
+function thumbUrl(item,index,moment){return moment&&moment.thumbnail_path?'/api/video/thumbnail/'+encodeURIComponent(item.id)+'/'+index:null;}
+function text(item){return item.ai_summary||item.text||'尚未儲存摘要。';}
+function render(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const rows=(snapshot?.bookmarks||[]).filter(item=>[item.primary_tag,item.primary_category,item.ai_title,item.title,item.ai_summary,item.video_summary,item.text,item.author,...(item.ai_tags||[]),...(item.video_tags||[]),...(item.ai_related_projects||[])].filter(Boolean).join(' ').toLowerCase().includes(q));
+  const grid=document.getElementById('grid');grid.replaceChildren();
+  rows.forEach(item=>{
+    const button=document.createElement('button');button.type='button';button.className='card';button.setAttribute('aria-haspopup','dialog');
+    const status=item.has_video?(cachedIds.has(String(item.id))?'影片已儲存':'影片尚未下載'):'已儲存收藏';
+    button.innerHTML='<div class="visual"><span class="tone-'+(tones[item.primary_category]||'slate')+'">'+esc(item.primary_tag||item.primary_category||'Reference')+'</span></div><div class="body"><small>'+status+'</small><h2>'+esc(item.ai_title||item.title||'未命名收藏')+'</h2><p>'+esc(text(item))+'</p></div>';
+    button.onclick=()=>{opener=button;void openItem(item);};grid.appendChild(button);
+  });
+  const empty=document.getElementById('empty');empty.hidden=!!rows.length;
+  empty.textContent=q?'沒有相符的離線收藏。試試其他關鍵字。':snapshot?'副本目前沒有收藏。':'尚未準備離線副本，或瀏覽器未允許儲存。連線後開啟收藏庫準備。';
+  document.getElementById('resultCount').textContent=rows.length+' 則';
+}
+async function openItem(item){
+  currentItem=String(item.id);pendingSeek=null;video.pause();if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null;}video.removeAttribute('src');video.load();video.hidden=true;
+  document.getElementById('modalTag').textContent=item.primary_tag||item.primary_category||'Reference';
+  document.getElementById('modalAuthor').textContent=(item.author?'@'+item.author+' · ':'')+(item.published_at?new Date(item.published_at).toLocaleDateString():'');
+  document.getElementById('modalTitle').textContent=item.ai_title||item.title||'未命名收藏';
+  document.getElementById('postSummary').textContent=text(item);document.getElementById('why').textContent=item.ai_why_useful||'尚未儲存相關分析。';
+  const section=document.getElementById('videoSection'),moments=document.getElementById('moments');
+  moments.replaceChildren();section.hidden=!item.has_video;document.getElementById('videoSummary').textContent=item.video_summary||'尚未儲存影片摘要。';
+  document.getElementById('videoAvailability').textContent='正在讀取離線影片…';
+  if(!modal.open)modal.showModal();document.querySelector('.content').scrollTop=0;
+  if(!item.has_video)return;
+  const record=await get(VIDEO_STORE,String(item.id)).catch(()=>null);
+  if(currentItem!==String(item.id)||!modal.open)return;
+  const ready=!!record?.blob?.size;
+  if(ready){currentUrl=URL.createObjectURL(record.blob);video.src=currentUrl;video.hidden=false;}
+  document.getElementById('videoAvailability').textContent=ready?'使用這部裝置已下載的影片。':'這部裝置尚未下載完整影片；已儲存的摘要及時間點仍可閱讀。';
+  (item.video_key_moments||[]).forEach((moment,index)=>{
+    const b=document.createElement('button');b.type='button';b.className='moment';b.disabled=!ready;const img=thumbUrl(item,index,moment);
+    b.innerHTML=(img?'<img src="'+img+'" alt="">':'<div></div>')+'<div><time>'+esc(moment.timestamp||'')+'</time><strong>'+esc(moment.title||'片段')+'</strong><p>'+esc(moment.detail||'')+'</p></div>';
+    b.onclick=()=>{if(!ready)return;pendingSeek=Number.isFinite(moment.start_seconds)?Math.max(0,moment.start_seconds):seconds(moment.timestamp);applySeek();};moments.appendChild(b);
+  });
+}
+function applySeek(){if(pendingSeek===null||video.readyState<1)return;video.currentTime=Math.max(0,Math.min(pendingSeek,Number.isFinite(video.duration)?Math.max(0,video.duration-.05):pendingSeek));pendingSeek=null;void video.play().catch(()=>{});video.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}
+function closeModal(){if(modal.open)modal.close();}
+modal.addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const stops=Array.from(modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),video[controls],[tabindex]:not([tabindex="-1"])')).filter(node=>node.getClientRects().length&&!node.closest('[hidden]'));
+  const first=stops[0],last=stops[stops.length-1],active=document.activeElement;
+  if(event.shiftKey&&active===first){event.preventDefault();last?.focus();}
+  else if(!event.shiftKey&&active===last){event.preventDefault();first?.focus();}
+});
+modal.addEventListener('close',()=>{currentItem=null;pendingSeek=null;video.pause();video.removeAttribute('src');video.load();if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null;}opener?.focus({preventScroll:true});});
+video.addEventListener('loadedmetadata',applySeek);video.addEventListener('canplay',applySeek);
+video.addEventListener('error',()=>{if(currentItem)document.getElementById('videoAvailability').textContent='這份影片副本未能播放。可以繼續閱讀摘要，連線後重新準備副本。';});
+function seconds(v){const n=String(v||'').split(':').map(Number).reduce((a,b)=>a*60+b,0);return Number.isFinite(n)?Math.max(0,n):0;}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function init(){try{snapshot=await get(SNAPSHOT_STORE,LIBRARY_KEY);cachedIds=new Set(await getAllKeys(VIDEO_STORE));}catch{snapshot=null;}document.getElementById('savedAt').textContent=snapshot?'副本更新於 '+new Date(snapshot.savedAt).toLocaleString():'未能讀取副本';const videos=(snapshot?.bookmarks||[]).filter(x=>x.has_video);const cached=videos.filter(x=>cachedIds.has(String(x.id))).length;document.getElementById('videoCount').textContent=cached+'/'+videos.length+' 則影片已下載';render();}
+function network(){document.body.classList.toggle('online',navigator.onLine);document.getElementById('networkBadge').textContent=navigator.onLine?'已連線 · 離線副本':'目前離線';}
+const search=document.getElementById('search');search.addEventListener('compositionstart',()=>composing=true);search.addEventListener('compositionend',()=>{composing=false;render();});search.addEventListener('input',()=>{if(!composing)render();});
+document.getElementById('close').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+window.addEventListener('online',network);window.addEventListener('offline',network);network();void init();
+</script>
+<script src="/collection-offline.js" defer></script>
+</body>
+</html>

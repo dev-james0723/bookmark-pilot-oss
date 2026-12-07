@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "pack_id": "pack.bookmark-pilot",
+  "name": "Bookmark Pilot Open Source Edition",
+  "version": "1.0.0-rc.1",
+  "license": "Apache-2.0",
+  "brick": "packs",
+  "standalone_supported": true,
+  "ocs_contracts": {
+    "identity": "C01",
+    "memory_source": "C03/C05",
+    "obsidian_projection": "C06/C07",
+    "capability_health": "C14",
+    "recipe": "ocs.composer.recipe.Recipe"
+  },
+  "entrypoints": {
+    "recipe": "integrations/ocs-pack/recipe.py",
+    "memory_source_adapter": "integrations/ocs-pack/memory_source_adapter.py",
+    "installer": "scripts/install.sh",
+    "setup_wizard": "scripts/setup-wizard.mjs",
+    "dashboard_health_url": "http://127.0.0.1:3000/api/ocs/health"
+  },
+  "memory_policy": {
+    "default_publish_mode": "source_only",
+    "allowed_tiers": ["candidate"],
+    "auto_promote_canonical": false,
+    "untrusted_source_framing": true
+  },
+  "providers": {
+    "x": {
+      "official": true,
+      "auth_flow": "oauth2_pkce_byo_app",
+      "metered": true
+    },
+    "instagram": {
+      "methods": ["meta_export", "share_capture", "instagram_graph_api", "instagrapi_local"],
+      "requires_x_identity": false
+    },
+    "obsidian": {
+      "multi_vault": true,
+      "frontmatter_compatible": true,
+      "preserves_user_edits": true
+    },
+    "screenpipe": {
+      "optional": true,
+      "launches_daemon": false,
+      "raw_media_local_only": true
+    }
+  },
+  "supported_agent_runtimes": ["claude-code", "codex", "antigravity", "mcp-generic"]
+}

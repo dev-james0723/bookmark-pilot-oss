@@ -1,0 +1,9 @@
+import { describe,it,expect } from 'vitest';
+import { dispatchAgentXEvent,type EventPorts } from '../../lib/agent-x/events';
+import { items } from './fixtures';
+function ports(){const keys=new Set<string>();let emitted=0;const ports:EventPorts={bookmarks:async()=>items,focus:async()=>[{label:'Rafii',kind:'project',weight:1}],rules:async()=>({push_enabled:false,email_enabled:false,daily_digest:true,weekly_review:true,high_relevance_only:true,resurfacing_enabled:true,quiet_start:'23:00',quiet_end:'08:00'}),evidence:async id=>[{evidenceId:'e-'+id,bookmarkId:id,title:'Memory',excerpt:'Memory evidence',whyRelevant:'Project',coverage:'source',origin:'library'}],notify:async n=>{const duplicate=keys.has(n.dedupe_key);keys.add(n.dedupe_key);if(!duplicate)emitted++;return {duplicate};}};return {ports,emitted:()=>emitted};}
+describe('Agent X proactive eligibility/dedupe',()=>{
+  it('dedupes repeated sync/video/daily events to one bounded daily suggestion',async()=>{const p=ports(),now=new Date('2026-09-27T15:00:00Z');const first=await dispatchAgentXEvent({type:'x.sync.completed',now},p.ports,true);const second=await dispatchAgentXEvent({type:'daily.intelligence.requested',now},p.ports,true);expect(first.status).toBe('stored');expect(second.status).toBe('duplicate');expect(p.emitted()).toBe(1);});
+  it('never notifies for every item, low relevance or disabled rollout',async()=>{const p=ports();expect((await dispatchAgentXEvent({type:'bookmark.ingested',bookmarkIds:['unrelated']},p.ports,true)).status).toBe('ineligible');expect((await dispatchAgentXEvent({type:'source.watch.due'},p.ports,false)).status).toBe('disabled');expect(p.emitted()).toBe(0);});
+  it('obeys existing digest/resurfacing policy and requires evidence',async()=>{const p=ports();p.ports.evidence=async()=>[];expect((await dispatchAgentXEvent({type:'focus.changed'},p.ports,true)).notified).toBe(false);});
+});

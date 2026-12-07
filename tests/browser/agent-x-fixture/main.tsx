@@ -1,0 +1,11 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import WorkspaceShell from '../../../app/(app)/workspace-shell';
+import { AskXContextButton } from '../../../app/(app)/agent-x/page-context-button';
+import { saveOfflineLibrarySnapshot } from '../../../lib/offline-db';
+import '../../../app/globals.css';
+import '../../../app/mail-workspace.css';
+import '../../../app/secondary-workspace.css';
+const saved=[{id:'agent-memory',title:'Agent memory layers',text:'Agent memory separates explicit decisions from vector databases.',source_url:'https://example.com/memory',first_seen_at:'2026-09-24T12:00:00Z',ai_related_projects:['Rafii'],ai_tags:['memory']},{id:'video-memory',title:'Memory video',text:'Memory video evidence',source_url:'https://x.com/i/status/22',first_seen_at:'2026-09-25T12:00:00Z',has_video:true,video_transcript_excerpt:'Partial memory transcript',video_key_moments:[{timestamp:'02:15',title:'Memory problem',detail:'Explicit decisions stay outside vector stores.'}]}];
+await saveOfflineLibrarySnapshot(saved,[{label:'Rafii',kind:'project',weight:1}]);
+createRoot(document.getElementById('root')!).render(<WorkspaceShell><section className="page"><h1>Bookmark Library · Local QA</h1><p>This fixture uses the actual Ask X UI, runtime, scripted model and local stores. No cloud calls.</p><AskXContextButton context={[{type:'video',id:'video-memory',label:'Memory video'}]} label="影片 · Ask X"/><AskXContextButton context={[{type:'project',id:'Rafii',label:'Rafii'}]} label="Rafii · Ask X"/></section></WorkspaceShell>);

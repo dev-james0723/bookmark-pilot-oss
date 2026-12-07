@@ -1,0 +1,97 @@
+{
+  "captured_utc": "2026-10-18T19:36:24.938Z",
+  "template": "shadcn/ui official Mail v3 example",
+  "repository": "https://github.com/shadcn-ui/ui",
+  "commit": "84bd724d97005f98b54d064aed5883b79aac1fd3",
+  "official_demo": "https://v3.shadcn.com/examples/mail",
+  "license": "MIT",
+  "source_kind": "Pinned desktop layout example subset; not a standalone runnable application",
+  "important_limitations": [
+    "The original page renders static screenshots below md; genuine responsive mobile must be implemented.",
+    "Pinned example uses Tailwind v3 / old shadcn registry import paths. Port layout into existing CSS Modules or SCSS, retaining Bookmark Pilot's current stack.",
+    "Mock mail data and example action controls must never replace Bookmark Pilot domain data or be presented as working business features."
+  ],
+  "files": [
+    {
+      "file": "page.tsx",
+      "upstream_path": "apps/www/app/(app)/examples/mail/page.tsx",
+      "github_blob_sha": "d530539aa6359b987a682a46b1bb37f65249aadb",
+      "url": "https://github.com/shadcn-ui/ui/blob/84bd724d97005f98b54d064aed5883b79aac1fd3/apps/www/app/(app)/examples/mail/page.tsx",
+      "bytes": 1212,
+      "sha256": "360f2bb0e201b3f8ec6c686c6561dc993692f206643a12f711eb5eb3ff30fcf3",
+      "git_blob_verified": true
+    },
+    {
+      "file": "components/mail.tsx",
+      "upstream_path": "apps/www/app/(app)/examples/mail/components/mail.tsx",
+      "github_blob_sha": "3850c36d3d8b1bdd9c51a7f41bb8465d990c82b4",
+      "url": "https://github.com/shadcn-ui/ui/blob/84bd724d97005f98b54d064aed5883b79aac1fd3/apps/www/app/(app)/examples/mail/components/mail.tsx",
+      "bytes": 6669,
+      "sha256": "ad423dec97039670dc1c6bc66435a305600d171f65ab4be4bcfa8fed93281409",
+      "git_blob_verified": true
+    },
+    {
+      "file": "components/mail-list.tsx",
+      "upstream_path": "apps/www/app/(app)/examples/mail/components/mail-list.tsx",
+      "github_blob_sha": "7797b6a46b4257871d88ec5245dba469d7681304",
+      "url": "https://github.com/shadcn-ui/ui/blob/84bd724d97005f98b54d064aed5883b79aac1fd3/apps/www/app/(app)/examples/mail/components/mail-list.tsx",
+      "bytes": 2839,
+      "sha256": "59871d558201e2284fd368a63ed2fb7cb81e4640ac06d15cdcc52a28dd9174a6",
+      "git_blob_verified": true
+    },
+    {
+      "file": "components/mail-display.tsx",
+      "upstream_path": "apps/www/app/(app)/examples/mail/components/mail-display.tsx",
+      "github_blob_sha": "9a6cb5f84a8888dcfe677368e4de21c97a0ab261",
+      "url": "https://github.com/shadcn-ui/ui/blob/84bd724d97005f98b54d064aed5883b79aac1fd3/apps/www/app/(app)/examples/mail/components/mail-display.tsx",
+      "bytes": 9225,
+      "sha256": "1e93e11bd3297ace6dffd31bef0790ea47c9fb460d969187db51fb5020f75280",
+      "git_blob_verified": true
+    },
+    {
+      "file": "components/account-switcher.tsx",
+      "upstream_path": "apps/www/app/(app)/examples/mail/components/account-switcher.tsx",
+      "github_blob_sha": "c82d316b67dabcaee522eb6123673b81a99823d6",
+      "url": "https://github.com/shadcn-ui/ui/blob/84bd724d97005f98b54d064aed5883b79aac1fd3/apps/www/app/(app)/examples/mail/components/account-switcher.tsx",
+      "bytes": 1818,
+      "sha256": "2f086575876e4552938bc82bd838e6bc9ac25bb4753e1d825a23f5924e44797f",
+      "git_blob_verified": true
+    },
+    {
+      "file": "components/nav.tsx",
+      "upstream_path": "apps/www/app/(app)/examples/mail/components/nav.tsx",
+      "github_blob_sha": "b9e902819c919e634e3981903c7d13ccb652c479",
+      "url": "https://github.com/shadcn-ui/ui/blob/84bd724d97005f98b54d064aed5883b79aac1fd3/apps/www/app/(app)/examples/mail/components/nav.tsx",
+      "bytes": 2671,
+      "sha256": "edfa7585f942e2ca79d6221ea369c588a5b87d42c5c143783b4403d4cb68a68e",
+      "git_blob_verified": true
+    },
+    {
+      "file": "data.tsx",
+      "upstream_path": "apps/www/app/(app)/examples/mail/data.tsx",
+      "github_blob_sha": "1c9699f252604d0229933309aef2c2adb7913067",
+      "url": "https://github.com/shadcn-ui/ui/blob/84bd724d97005f98b54d064aed5883b79aac1fd3/apps/www/app/(app)/examples/mail/data.tsx",
+      "bytes": 14475,
+      "sha256": "3883ab8ad949b5e38ee7517a02dc13920ce97636c80440b23f154a0d299385fd",
+      "git_blob_verified": true
+    },
+    {
+      "file": "use-mail.ts",
+      "upstream_path": "apps/www/app/(app)/examples/mail/use-mail.ts",
+      "github_blob_sha": "e803f8285c1d83f674c33c1cc00b7ac3ea8dc3b0",
+      "url": "https://github.com/shadcn-ui/ui/blob/84bd724d97005f98b54d064aed5883b79aac1fd3/apps/www/app/(app)/examples/mail/use-mail.ts",
+      "bytes": 272,
+      "sha256": "6704c7ab6fe20aaa44e737dcba4694376fa78fda06ca646389e3a73e4f177ed7",
+      "git_blob_verified": true
+    },
+    {
+      "file": "LICENSE.md",
+      "upstream_path": "LICENSE.md",
+      "github_blob_sha": "fad4d887a681dd49233e5ed01ee2c7a1513089a0",
+      "url": "https://github.com/shadcn-ui/ui/blob/84bd724d97005f98b54d064aed5883b79aac1fd3/LICENSE.md",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "git_blob_verified": true
+    }
+  ]
+}
